@@ -10,6 +10,18 @@ on:
     - cron: "0 8 * * 1"
 
 jobs:
+  test86:
+    name: "Tester"
+    uses: contributte/.github/.github/workflows/phpunit.yml@v1
+    with:
+      php: "8.6"
+      make: "init tests"
+  test85:
+    name: "Tester"
+    uses: contributte/.github/.github/workflows/phpunit.yml@v1
+    with:
+      php: "8.5"
+      make: "init tests"
   test84:
     name: "Tester"
     uses: contributte/.github/.github/workflows/phpunit.yml@v1
