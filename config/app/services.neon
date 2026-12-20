@@ -27,7 +27,7 @@ services:
 	# Routing ================
 	- App\Model\Router\RouterFactory
 	router:
-		type: Nette\Application\IRouter
+		type: Nette\Routing\Router
 		factory: @App\Model\Router\RouterFactory::create
 
 	# Domain =================
