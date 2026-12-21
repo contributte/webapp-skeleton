@@ -11,8 +11,10 @@ class Identity extends NetteIdentity
 	{
 		/** @phpstan-ignore method.deprecatedClass */
 		$data = $this->getData();
+		$name = is_string($data['name'] ?? null) ? $data['name'] : '';
+		$surname = is_string($data['surname'] ?? null) ? $data['surname'] : '';
 
-		return sprintf('%s %s', $data['name'] ?? '', $data['surname'] ?? '');
+		return sprintf('%s %s', $name, $surname);
 	}
 
 }
