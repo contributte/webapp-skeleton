@@ -17,7 +17,7 @@ abstract class BaseError4xxPresenter extends SecuredPresenter
 	{
 		parent::startup();
 
-		if ($this->getRequest() !== null && $this->getRequest()->isMethod(Request::FORWARD)) {
+		if ($this->getRequest()->isMethod(Request::Forward)) {
 			return;
 		}
 

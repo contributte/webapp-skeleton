@@ -7,7 +7,6 @@ use Nette\Application\UI\Control;
 use Nette\Bridges\ApplicationLatte\LatteFactory;
 use Nette\Bridges\ApplicationLatte\Template;
 use Nette\Bridges\ApplicationLatte\TemplateFactory as NetteTemplateFactory;
-use Nette\Caching\Storage;
 use Nette\Http\IRequest;
 
 final class TemplateFactory extends NetteTemplateFactory
@@ -23,11 +22,10 @@ final class TemplateFactory extends NetteTemplateFactory
 		LatteFactory $latteFactory,
 		IRequest $httpRequest,
 		SecurityUser $user,
-		Storage $cacheStorage,
 		?string $templateClass = null
 	)
 	{
-		parent::__construct($latteFactory, $httpRequest, $user, $cacheStorage, $templateClass);
+		parent::__construct($latteFactory, $httpRequest, $user, $templateClass);
 		$this->latteFactory = $latteFactory;
 		$this->user = $user;
 	}
@@ -35,11 +33,11 @@ final class TemplateFactory extends NetteTemplateFactory
 	/**
 	 * @template T of Template
 	 * @param class-string<T>|null $class
-	 * @return T
+	 * @return ($class is null ? Template : T)
 	 */
 	public function createTemplate(?Control $control = null, ?string $class = null): Template
 	{
-		/** @var T $template */
+		/** @var ($class is null ? Template : T) $template */
 		$template = parent::createTemplate($control, $class);
 
 		// Remove default $template->user for prevent misused
