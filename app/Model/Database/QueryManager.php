@@ -16,7 +16,7 @@ class QueryManager
 
 	public function findOne(AbstractQuery $query): mixed
 	{
-		return $query->doQuery($this->em)->getSingleResult();
+		return $query->doQuery($this->em)->getOneOrNullResult();
 	}
 
 	public function findAll(AbstractQuery $query): mixed

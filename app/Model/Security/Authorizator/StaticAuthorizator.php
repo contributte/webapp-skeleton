@@ -23,6 +23,7 @@ final class StaticAuthorizator extends Permission
 	 */
 	protected function addRoles(): void
 	{
+		$this->addRole(User::ROLE_USER);
 		$this->addRole(User::ROLE_ADMIN);
 	}
 
