@@ -15,7 +15,7 @@ use Throwable;
 use Tracy\Debugger;
 use Tracy\ILogger;
 
-abstract class BaseErrorPresenter extends SecuredPresenter
+abstract class BaseErrorPresenter extends UnsecuredPresenter
 {
 
 	/**

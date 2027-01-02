@@ -83,7 +83,7 @@ composer create-project -s dev contributte/webapp-skeleton acme
 
 4) Ok database is now running and application is configured to connect to it. Let's create initial data.
 
-   Run `NETTE_DEBUG=1 bin/console migrations:migrate` to create tables. Run `NETTE_DEBUG=1 bin/console doctrine:fixtures:load --append` to create first user(s).
+   Run `NETTE_DEBUG=1 bin/console migrations:migrate` to create tables. Run `NETTE_DEBUG=1 bin/console doctrine:fixtures:load` to create first user(s).
 
    Or via task `make build`.
 

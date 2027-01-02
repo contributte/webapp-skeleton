@@ -56,7 +56,7 @@ dev:
 build:
 	NETTE_DEBUG=1 bin/console orm:schema-tool:drop --force --full-database
 	NETTE_DEBUG=1 bin/console migrations:migrate --no-interaction
-	NETTE_DEBUG=1 bin/console doctrine:fixtures:load --no-interaction --append
+	NETTE_DEBUG=1 bin/console doctrine:fixtures:load --no-interaction
 
 ############################################################
 # DEPLOYMENT ###############################################

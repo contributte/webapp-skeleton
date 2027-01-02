@@ -7,7 +7,7 @@ use Doctrine\Common\DataFixtures\OrderedFixtureInterface;
 use Faker\Factory;
 use Faker\Generator;
 use Nette\DI\Container;
-use Nettrine\Fixtures\ContainerAwareInterface;
+use Nettrine\Fixtures\Fixture\ContainerAwareInterface;
 
 abstract class AbstractFixture extends BaseFixture implements ContainerAwareInterface, OrderedFixtureInterface
 {
